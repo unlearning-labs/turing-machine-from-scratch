@@ -1,0 +1,2 @@
+halts() says it stops         trouble(): still looping after 2 s   wrong
+halts() says it runs forever  trouble(): stopped                   wrong

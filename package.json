@@ -1,0 +1,13 @@
+{
+  "name": "turing-machine-from-scratch",
+  "version": "1.0.0",
+  "description": "A Turing machine, example programs, and a universal Turing machine, in plain JavaScript",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node turing/test.mjs",
+    "demo": "node run-all.mjs",
+    "watch": "node turing/watch.mjs"
+  }
+}

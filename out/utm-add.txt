@@ -1,0 +1,4 @@
+machine on the tape: $;0001>01;0011>00;0100<10;0111>01;1010<11
+direct run:          11111   in 8 steps, state done
+universal machine:   11111   in 7408 steps, state done
+universal rules:     494 (from 97 lines)
