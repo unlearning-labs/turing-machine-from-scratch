@@ -1,0 +1,4 @@
+> turing-machine-from-scratch@1.0.0 test
+> node turing/test.mjs
+
+all checks pass (universal machine matched the direct run on 300 random machines)

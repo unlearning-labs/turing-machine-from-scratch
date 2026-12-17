@@ -1,0 +1,13 @@
+> turing-machine-from-scratch@1.0.0 watch
+> node turing/watch.mjs machines/tally.tm 111
+
+  0   _ _ 1 1 1 _ _ _   findEnd
+          ^          
+  1   _ _ 1 1 1 _ _ _   findEnd
+            ^        
+  2   _ _ 1 1 1 _ _ _   findEnd
+              ^      
+  3   _ _ 1 1 1 _ _ _   findEnd
+                ^    
+  4   _ _ 1 1 1 1 _ _   done
+                  ^

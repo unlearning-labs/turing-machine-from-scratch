@@ -34,6 +34,24 @@ function trace(rules, input, options = {}) {
   return { input, blank: m.blank, frames, steps: m.steps, state: m.state, tape: tapeText(m) }
 }
 
+// getting started, as a viewer types it (npm prints its own header lines)
+const npm = (...args) => execFileSync('npm', args, { cwd: here('.').pathname, encoding: 'utf8' }).trim()
+save('node-version.txt', process.version)
+save('npm-test.txt', npm('test'))
+save('npm-watch-tally.txt', npm('run', 'watch', '--', 'machines/tally.tm', '111'))
+
+// the guided build: each stage's output, and the first machines as text
+for (const stage of ['1-tape', '2-one-rule', '3-loop']) {
+  save(`stage-${stage}.txt`, execFileSync(process.execPath, [here(`stages/${stage}.mjs`).pathname], { encoding: 'utf8' }).trimEnd())
+}
+const watchFile = (file, input) => execFileSync(process.execPath, [here('turing/watch.mjs').pathname, file, input], { encoding: 'utf8' }).trimEnd()
+save('tally.txt', watchFile('machines/tally.tm', '111'))
+save('tally.json', trace(load('tally.tm'), '111', { start: 'findEnd' }))
+save('tally2.txt', watchFile('machines/answers/tally2.tm', '111'))
+save('parity-111.txt', watchFile('machines/answers/parity.tm', '111'))
+save('parity-1111.txt', watchFile('machines/answers/parity.tm', '1111'))
+save('parity-1111.json', trace(load('answers/parity.tm'), '1111'))
+save('increment-111.txt', watchFile('machines/increment.tm', '111'))
 save('increment.txt', watch(load('increment.tm'), '1011').join('\n'))
 save('increment.json', trace(load('increment.tm'), '1011'))
 save('increment-111.json', trace(load('increment.tm'), '111'))

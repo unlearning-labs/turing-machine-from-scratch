@@ -25,6 +25,9 @@ export function watch(rules, input, { from = -2, to = input.length + 2, ...optio
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const [file, input = ''] = process.argv.slice(2)
-  const rules = parseRules(readFileSync(new URL(file, import.meta.url), 'utf8'))
-  console.log(watch(rules, input).join('\n'))
+  const url = new URL(file, import.meta.url)
+  const rules = parseRules(readFileSync(url, 'utf8'))
+  // start in the first state in the file
+  const start = Object.keys(rules)[0]
+  console.log(watch(rules, input, { start }).join('\n'))
 }

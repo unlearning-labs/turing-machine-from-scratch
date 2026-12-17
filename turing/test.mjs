@@ -9,6 +9,13 @@ import { encode, decode } from './encode.mjs'
 const load = (name, blank = '_') =>
   parseRules(readFileSync(new URL(`machines/${name}`, import.meta.url), 'utf8'), { blank })
 
+// the first machines: tally adds one mark, and the exercise answers
+const first = (name, input) => { const r = load(name); return run(r, input, { start: Object.keys(r)[0] }) }
+for (let n = 0; n <= 20; n++) {
+  assert.equal(tapeText(first('tally.tm', '1'.repeat(n))), '1'.repeat(n + 1), `tally ${n}`)
+  assert.equal(tapeText(first('answers/tally2.tm', '1'.repeat(n))), '1'.repeat(n + 2), `tally2 ${n}`)
+  assert.equal(first('answers/parity.tm', '1'.repeat(n)).state, n % 2 ? 'odd' : 'even', `parity ${n}`)
+}
 // increment: n -> n + 1, for every n up to 64
 for (let n = 0; n <= 64; n++) {
   const m = run(load('increment.tm'), n.toString(2))

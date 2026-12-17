@@ -1,3 +1,3 @@
 BB(2) champion 1RB1LB_1LA1RZ: 6 steps, tape 1111 (universal machine: 4420 steps)
 BB(5) champion 1RB1LC_1RC1RB_1RD0LE_1LA1LD_1RZ0LA:
-  halted after 47,176,870 steps, 4098 ones on the tape (2.9 s on this laptop)
+  halted after 47,176,870 steps, 4098 ones on the tape (8.2 s on this laptop)
